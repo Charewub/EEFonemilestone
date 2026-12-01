@@ -1,4 +1,4 @@
-const firebaseConfig = {
+window.firebaseConfig = {
   apiKey: "AIzaSyCNsKbf5pR8x8NW8Vv8CQSzhXeTUQg7rAI",
   authDomain: "eefmilestone.firebaseapp.com",
   projectId: "eefmilestone",
