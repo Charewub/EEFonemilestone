@@ -47,7 +47,21 @@ form.addEventListener('submit', async event => {
       });
     }
     document.querySelector('#person').textContent = response.author;
-    document.querySelector('#message').textContent = fields.map(key => response[key].replace(/\s+/gu,' ')).join(' ');
+    const labels = {deep: 'รู้ลึก', think: 'คิดไว', adapt: 'ปรับไว', connect: 'เชื่อมใจ'};
+    const list = document.createElement('ul');
+    list.id = 'message';
+    list.style.paddingInlineStart = '1.35em';
+    for (const key of fields) {
+      const item = document.createElement('li');
+      item.style.marginBlock = '.4em';
+      item.style.overflowWrap = 'anywhere';
+      const heading = document.createElement('strong');
+      heading.style.color = '#17552e';
+      heading.textContent = labels[key];
+      item.append(heading, ' — ', response[key]);
+      list.append(item);
+    }
+    document.querySelector('#message').replaceWith(list);
     document.querySelector('#writer').hidden = true;
     document.querySelector('#card').hidden = false;
     document.querySelector('#person').focus();
@@ -59,3 +73,4 @@ form.addEventListener('submit', async event => {
     button.disabled = false;
   }
 });
+
