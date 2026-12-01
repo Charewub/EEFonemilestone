@@ -1,5 +1,3 @@
-// Paste the Web app configuration from Firebase Project settings here.
-window.firebaseConfig = {};
 const firebaseConfig = {
   apiKey: "AIzaSyCNsKbf5pR8x8NW8Vv8CQSzhXeTUQg7rAI",
   authDomain: "eefmilestone.firebaseapp.com",
